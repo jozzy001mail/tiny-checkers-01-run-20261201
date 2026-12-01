@@ -114,9 +114,10 @@ def srch(b,sd,d,al,be,ply):
  if abs(best)<90000:TT[k]=(d,best,2 if best<=a0 else 1 if best>=be else 0)
  return best
 def choose(b,sd,legal):
- global N
+ global N,BUD
  if len(legal)==1:return legal[0]
  if len(TT)>120000:TT.clear()
+ BUD=60000 if sum(1 for p in b if p)<=8 else 30000
  ms=[tuple(N2I[s[i:i+2]] for i in range(0,len(s),2)) for s in legal]
  ms.sort(key=lambda m:(len(m),og(b,sd,m)),reverse=True)
  best=ms[0]
